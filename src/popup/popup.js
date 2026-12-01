@@ -1,9 +1,12 @@
-const checkbox = document.getElementById("enabled");
+const form = document.getElementById("modes");
 
-chrome.storage.sync.get({ enabled: true }).then(({ enabled }) => {
-  checkbox.checked = enabled;
+chrome.storage.sync.get({ mode: "web" }).then(({ mode }) => {
+  const radio = form.querySelector(`input[value="${mode}"]`);
+  if (radio) radio.checked = true;
 });
 
-checkbox.addEventListener("change", () => {
-  chrome.storage.sync.set({ enabled: checkbox.checked });
+form.addEventListener("change", (event) => {
+  if (event.target.name === "mode") {
+    chrome.storage.sync.set({ mode: event.target.value });
+  }
 });

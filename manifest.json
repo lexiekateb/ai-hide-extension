@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "AI Hide",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Hides AI-overviews when a Google Search is performed.",
-  "permissions": ["storage"],
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": ["https://www.google.com/*"],
   "background": {
     "service_worker": "src/background/service-worker.js"
   },
@@ -13,10 +14,19 @@
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
+      "matches": ["https://www.google.com/search*"],
       "js": ["src/content/content.js"],
       "css": ["src/content/content.css"],
-      "run_at": "document_idle"
+      "run_at": "document_start"
     }
-  ]
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "udm14",
+        "enabled": true,
+        "path": "rules/udm14.json"
+      }
+    ]
+  }
 }

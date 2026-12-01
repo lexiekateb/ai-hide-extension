@@ -2,15 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>AI Hide</title>
+    <title>Hide AI Overview</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <h1>AI Hide</h1>
-    <label class="toggle">
-      <input type="checkbox" id="enabled" />
-      <span>Hide AI content</span>
-    </label>
+    <h1>Hide AI Overview</h1>
+    <form id="modes">
+      <label class="option">
+        <input type="radio" name="mode" value="web" />
+        <span>
+          <strong>Web results only</strong>
+          <small>Web tab only, which removes photo carosels and other info. Most reliably removes AI.</small>
+        </span>
+      </label>
+      <label class="option">
+        <input type="radio" name="mode" value="hide" />
+        <span>
+          <strong>Hide the AI Overview box</strong>
+          <small>Dynamically hides AI generated content/overviews.</small>
+        </span>
+      </label>
+      <label class="option">
+        <input type="radio" name="mode" value="off" />
+        <span>
+          <strong>Off</strong>
+          <small>Show as normal.</small>
+        </span>
+      </label>
+    </form>
     <script src="popup.js"></script>
   </body>
 </html>
