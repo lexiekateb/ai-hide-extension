@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "AI Hide",
+  "version": "0.1.0",
+  "description": "Hides AI-overviews when a Google Search is performed.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "action": {
+    "default_title": "AI Hide",
+    "default_popup": "src/popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content.js"],
+      "css": ["src/content/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
