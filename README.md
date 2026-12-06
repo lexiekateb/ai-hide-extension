@@ -1,6 +1,6 @@
 # AI Hide
 
-A Chrome extension that hides AI Overviews on Google Search.
+A Chrome extension that hides AI Overviews on Google Search, built for Chrome.
 
 ## Modes
 
@@ -21,4 +21,3 @@ Pick one in the toolbar popup:
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode** (top right).
 3. Click **Load unpacked** and pick this folder.
-4. After editing files, click the reload icon on the extension's card.
