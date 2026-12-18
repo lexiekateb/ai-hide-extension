@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "AI Hide",
+  "name": "Hide AI Overview",
   "version": "1.0.0",
   "description": "Hides AI-overviews when a Google Search is performed.",
   "icons": { "128": "icons/icon.png" },
